@@ -28,7 +28,8 @@ REQUIRED = {
 # (foreground, background) token pairs that carry text; WCAG AA needs 4.5:1.
 PAIRS = [("ink", "paper"), ("muted", "paper"), ("muted", "surface"), ("accent", "paper"), ("accent", "surface"),
          ("ink", "chip"), ("badge", "badge-bg"), ("accent-ink", "accent"), ("paper", "ink"),
-         ("band-ink", "band"), ("band-muted", "band"), ("accent", "chip")]
+         ("band-ink", "band"), ("band-muted", "band"), ("accent", "chip"),
+         ("ink", "wash"), ("muted", "wash"), ("accent", "wash")]
 # Sites that refuse automated requests; a wrong URL there is caught by review, not by this check.
 NO_BOTS = ("linkedin.com",)
 

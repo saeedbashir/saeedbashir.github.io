@@ -114,7 +114,7 @@ def render(c):
         f'<div class="hero-text"><p class="eyebrow">{e(p["role"])}</p>'
         f'<h1>{e(p["name"])}</h1><p class="pitch">{e(p["pitch"])}</p>'
         f'<p class="where"><span class="dot" aria-hidden="true"></span>{e(p["location"])} · {e(p["focus"])}</p>'
-        f'<div class="actions">{link_buttons(p["links"])}</div></div>'
+        f'<div class="actions">{link_buttons(p["links"])}<a class="btn quiet" href="#work">See my work{ARROW}</a></div></div>'
         f'<div class="portrait">{photo}</div>'
         f'<ul class="stats">{stats}</ul>')
 

@@ -37,7 +37,7 @@
       "end": null,
       "summary": "Software services partner to edX, Jobcase, Audacy, Alfred and other global clients.",
       "points": [
-        "Lead mobile engineer on client products, from native iOS to React Native (Expo and CLI); the client work below is the detail.",
+        "Lead mobile engineer on client products, from native iOS to React Native (Expo and CLI); the client work above is the detail.",
         "Built CI/CD pipelines with Fastlane that shortened build and release cycles; mentor developers, review code and run technical interviews."
       ]
     },
