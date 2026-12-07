@@ -36,6 +36,10 @@ with sync_playwright() as pw:
             if page.evaluate("getComputedStyle(document.body).backgroundColor") == before:
                 problems.append(f"{tag}: theme switch did not change the page")
             page.click("#theme")
+            page.evaluate("document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'))")
+            page.wait_for_timeout(900)
+            if page.evaluate("[...document.querySelectorAll('.reveal')].some(el => getComputedStyle(el).opacity < 0.99)"):
+                problems.append(f"{tag}: some sections stay hidden after the fade-in")
             if shots:
                 shots.mkdir(parents=True, exist_ok=True)
                 page.screenshot(path=str(shots / f"{name}-{scheme}.png"), full_page=True)

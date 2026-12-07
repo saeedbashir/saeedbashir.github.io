@@ -27,7 +27,7 @@
   },
   "about": [
     "I'm a mobile engineer and architect at Arbisoft in Lahore. For more than 14 years I've built iOS apps in Swift, SwiftUI and Objective-C, and more recently cross-platform apps in React Native.",
-    "Most of that time went into large client products. I led the edX learning platform's iOS app for over nine years, from the Objective-C era through its modern rewrite, and have since worked on Moonbeam, Jobcase, Alfred and, now, Quill Meetings, an AI meeting-notes app with on-device transcription.",
+    "Most of that time went into large client products. I led the edX learning platform's iOS app for over nine years, from the Objective-C era through its modern rewrite, and have since worked on Moonbeam, Jobcase, Alfred and Quill Meetings, an AI meeting-notes app with on-device transcription.",
     "I care about clean architecture, test-driven development and release pipelines that make shipping boring. I mentor engineers, review code and run technical interviews. Outside client work I build and run my own apps, end to end."
   ],
   "experience": [
@@ -64,7 +64,7 @@
       "kind": "AI meeting notes",
       "platform": "React Native",
       "start": "2026-03",
-      "end": null,
+      "end": "2026-11",
       "stack": [
         "React Native",
         "Expo",
@@ -83,7 +83,8 @@
           "label": "App Store",
           "url": "https://apps.apple.com/us/app/quill-meetings-ai-notetaker/id6472243238"
         }
-      ]
+      ],
+      "tint": "#5b4bd6"
     },
     {
       "name": "Alfred",
@@ -104,7 +105,8 @@
           "label": "Website",
           "url": "https://alfred.co.uk"
         }
-      ]
+      ],
+      "tint": "#1f7a5c"
     },
     {
       "name": "Jobcase",
@@ -121,7 +123,8 @@
         "Fastlane"
       ],
       "what": "Moved the community and settings experiences from web views to native iOS, built a shared component library, smoothed animations, improved in-app purchases and added haptics.",
-      "links": []
+      "links": [],
+      "tint": "#d0532b"
     },
     {
       "name": "edX",
@@ -142,7 +145,8 @@
           "label": "App Store",
           "url": "https://apps.apple.com/us/app/edx-online-learning/id945480667"
         }
-      ]
+      ],
+      "tint": "#b3123f"
     },
     {
       "name": "Moonbeam",
@@ -157,7 +161,8 @@
         "MVVM"
       ],
       "what": "Designed the app architecture, built the \"Beam\" episode-browsing feature and ML-powered personalized recommendations.",
-      "links": []
+      "links": [],
+      "tint": "#3d5afe"
     }
   ],
   "earlier": "Earlier client work includes Share Bite (food delivery with a social-good mission), Appics (photo sharing), DCMS-Adjuster (insurance claims) and Oscar Surgical (knowledge sharing for surgeons): architecture, UI and end-to-end delivery in Objective-C and Core Data.",
@@ -177,7 +182,8 @@
           "label": "Google Play",
           "url": "https://play.google.com/store/apps/details?id=com.deafacademia.aslstudy"
         }
-      ]
+      ],
+      "tint": "#4a47a3"
     },
     {
       "name": "DMV Ace",
@@ -198,7 +204,8 @@
           "label": "Google Play",
           "url": "https://play.google.com/store/apps/details?id=com.dmvaceapp.app"
         }
-      ]
+      ],
+      "tint": "#2b6cd4"
     },
     {
       "name": "Add One Thing",
@@ -215,7 +222,8 @@
           "label": "Google Play",
           "url": "https://play.google.com/store/apps/details?id=com.satorisoft.addonething"
         }
-      ]
+      ],
+      "tint": "#8a3460"
     }
   ],
   "openSource": [
@@ -331,6 +339,24 @@
     {
       "school": "NUST School of Electrical Engineering and Computer Science (SEECS)",
       "degree": "Bachelor of Information Technology (BIT)"
+    }
+  ],
+  "stats": [
+    {
+      "value": "14+",
+      "label": "years building mobile apps"
+    },
+    {
+      "value": "9+",
+      "label": "years leading the edX iOS app"
+    },
+    {
+      "value": "3",
+      "label": "apps of my own, live on iOS and Android"
+    },
+    {
+      "value": "964",
+      "label": "of 1000 on the Claude Certified Architect exam"
     }
   ]
 }
