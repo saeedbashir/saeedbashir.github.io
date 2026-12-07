@@ -14,7 +14,7 @@ I'm a Mobile Architect at Arbisoft in Lahore. For 14 years I've built iOS apps i
 ## Client work
 
 - Quill Meetings (React Native, Mar 2026 – Nov 2026): Built an AI meeting-notes app: audio capture, on-device Whisper transcription and LLM-powered analysis that turns a meeting into structured feedback.
-- Alfred (React Native, Nov 2025 – Mar 2026): Built the broadband purchase flow end to end and the app's core motion engine; introduced a new design scheme, worked on the insurance dashboard and cancellation flows, and improved performance across the app.
+- Alfred (React Native, Nov 2025 – Mar 2026): Built the broadband purchase flow end to end and the app's core motion engine; introduced a new design scheme, worked on the insurance dashboard and cancellation flows, shipped over-the-air updates with Expo and improved performance across the app.
 - Jobcase (iOS, Jan 2025 – Aug 2025): Moved the community and settings experiences from web views to native iOS, built a shared component library, smoothed animations, improved in-app purchases and added haptics.
 - edX (iOS, Nov 2015 – Jan 2025): Led the edX iOS app for over nine years, from Objective-C through the modern rewrite: scalability, in-app purchases and the move to clean architecture, working with the open-source Open edX mobile community.
 - Moonbeam (iOS, Mar 2023 – Mar 2024): Designed the app architecture, built the "Beam" episode-browsing feature and ML-powered personalized recommendations.
@@ -23,7 +23,7 @@ I'm a Mobile Architect at Arbisoft in Lahore. For 14 years I've built iOS apps i
 
 - ASL Study: An ASL learning app I designed, built and run on my own. Apple featured it as App of the Day.
 - DMV Ace: DMV permit test practice for all 51 US states, with a bank of 1,000+ questions. I handle product, development, store optimization and compliance.
-- Add One Thing: A Kotlin Multiplatform app for iOS and Android, built with Compose Multiplatform, where 90% of the code is shared.
+- Add One Thing: A Kotlin Multiplatform app for iOS and Android, built with Compose Multiplatform, where about 90% of the code is shared.
 
 ## Open source
 

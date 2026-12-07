@@ -31,7 +31,7 @@ PAIRS = [("ink", "paper"), ("muted", "paper"), ("muted", "surface"), ("accent", 
          ("band-ink", "band"), ("band-muted", "band"), ("accent", "chip"),
          ("ink", "wash"), ("muted", "wash"), ("accent", "wash")]
 # Sites that refuse automated requests; a wrong URL there is caught by review, not by this check.
-NO_BOTS = ("linkedin.com",)
+NO_BOTS = ("linkedin.com", "jobcase.com")
 
 problems = []
 

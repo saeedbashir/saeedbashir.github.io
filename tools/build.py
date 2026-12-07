@@ -169,7 +169,8 @@ def render(c):
     out["certifications"] = section("certifications", "06", "Certification", certs)
 
     sk = "".join(f'<div class="skill"><h3>{e(g["group"])}</h3>{chips(g["items"])}</div>' for g in c["skills"])
-    ed = "".join(f'<div class="skill edu"><h3>Education</h3><p><strong>{e(x["school"])}</strong><br>{e(x["degree"])}</p></div>' for x in c["education"])
+    ed = "".join(f'<div class="skill edu"><h3>Education</h3><p><strong>{e(x["school"])}</strong><br>{e(x["degree"])}'
+                 + (f'<br><span class="muted">{e(x["years"])}</span>' if x.get("years") else "") + "</p></div>" for x in c["education"])
     out["skills"] = section("skills", "07", "Skills", f'<div class="skills">{sk}{ed}</div>')
     out["contact"] = (f'<p class="eyebrow">Say hello</p><h2 id="contact-h">Let\'s talk mobile.</h2>'
                       f'<p>I\'m always happy to compare notes on mobile architecture, React Native, iOS or AI in apps. '
