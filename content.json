@@ -146,7 +146,23 @@
           "url": "https://apps.apple.com/us/app/edx-online-learning/id945480667"
         }
       ],
-      "tint": "#b3123f"
+      "tint": "#b3123f",
+      "featured": true,
+      "icon": "assets/icons/edx.png",
+      "highlights": [
+        {
+          "value": "9+ years",
+          "label": "leading the iOS app"
+        },
+        {
+          "value": "Objective-C → SwiftUI",
+          "label": "through a full modern rewrite"
+        },
+        {
+          "value": "Open edX",
+          "label": "built with the open-source mobile community"
+        }
+      ]
     },
     {
       "name": "Moonbeam",
@@ -357,6 +373,24 @@
     {
       "value": "964",
       "label": "of 1000 on the Claude Certified Architect exam"
+    }
+  ],
+  "focus": [
+    {
+      "title": "Mobile architecture",
+      "text": "Modular, testable apps that large teams can keep shipping for years: Clean Architecture, MVVM and shared, reusable components."
+    },
+    {
+      "title": "iOS",
+      "text": "Swift, SwiftUI and UIKit, from Objective-C codebases to modern rewrites. In-app purchases, Core Data, haptics and performance."
+    },
+    {
+      "title": "React Native",
+      "text": "Expo and CLI apps in TypeScript with Zustand and React Query, plus Kotlin Multiplatform where sharing native code fits better."
+    },
+    {
+      "title": "AI in mobile apps",
+      "text": "On-device transcription with Whisper and ONNX Runtime, LLM features in production apps, and AI-assisted code review."
     }
   ]
 }
