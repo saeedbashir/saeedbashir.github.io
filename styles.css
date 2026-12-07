@@ -81,7 +81,7 @@ p { margin: 0 0 14px; }
 .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: translateY(-1px); }
 .portrait { position: relative; aspect-ratio: 4 / 5; }
 .portrait::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border-radius: 28px; border: 1.5px solid var(--accent); opacity: .55; }
-.portrait img, .portrait .mono { position: relative; width: 100%; height: 100%; object-fit: cover; border-radius: 28px; box-shadow: var(--shadow-hover); }
+.portrait img, .portrait .mono { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 28px; box-shadow: var(--shadow-hover); }
 .portrait .mono { display: grid; place-items: center; font: 600 112px var(--serif); color: var(--muted);
   background: linear-gradient(150deg, var(--surface), var(--chip)); border: 1px solid var(--line); }
 .stats { grid-column: 1 / -1; list-style: none; margin: 32px 0 0; padding: 28px 0 0; border-top: 1px solid var(--line);

@@ -21,11 +21,18 @@ def og(c):
     im = Image.new("RGB", (1200, 630), PAPER)
     d = ImageDraw.Draw(im)
     d.rectangle([0, 0, 1200, 10], fill=ACCENT)
+    photo = ROOT / p["photo"]
+    if photo.is_file():  # portrait on the right, rounded like the page
+        pic = Image.open(photo).convert("RGB").resize((392, 490), Image.LANCZOS)
+        mask = Image.new("L", pic.size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, *pic.size], radius=32, fill=255)
+        d.rounded_rectangle([744, 92, 1144, 590], radius=34, outline=ACCENT, width=2)
+        im.paste(pic, (728, 70), mask)
     d.ellipse([80, 90, 180, 190], outline=INK, width=4)
     d.text((130, 140), "SB", font=font(SERIF, 40), fill=INK, anchor="mm")
-    d.text((80, 260), p["name"], font=font(SERIF, 64), fill=INK)
-    d.text((80, 350), "Mobile Architect · iOS and React Native", font=font(SANS, 38), fill=INK)
-    d.text((80, 410), "14+ years · Led the edX iOS app for 9+ years · Founder of ASL Study", font=font(SANS, 28), fill=MUTED)
+    d.multiline_text((80, 230), p["name"].replace(" Saeed", "\nSaeed"), font=font(SERIF, 64), fill=INK, spacing=6)
+    d.text((80, 410), "Mobile Architect", font=font(SANS, 36), fill=INK)
+    d.text((80, 456), "iOS and React Native · 14+ years", font=font(SANS, 30), fill=MUTED)
     d.text((80, 540), c["site"]["url"].replace("https://", "").rstrip("/"), font=font(SANS, 28), fill=ACCENT)
     im.save(ROOT / "assets/og.png", optimize=True)
 
