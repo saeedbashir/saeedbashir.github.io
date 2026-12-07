@@ -25,6 +25,9 @@ with sync_playwright() as pw:
             page.wait_for_load_state("networkidle")
             tag = f"{name}/{scheme}"
             problems += [f"{tag}: console error {x}" for x in errors if "fonts.g" not in x]
+            page.eval_on_selector_all("img[loading=lazy]", "els => els.forEach(i => i.loading = 'eager')")  # load below-the-fold images too
+            page.wait_for_load_state("networkidle")
+            page.wait_for_function("[...document.images].every(i => i.complete)")
             broken = page.eval_on_selector_all("img", "els => els.filter(i => !i.naturalWidth).map(i => i.src)")
             problems += [f"{tag}: image did not load {src}" for src in broken]
             if page.evaluate("document.documentElement.scrollWidth > innerWidth"):

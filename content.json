@@ -26,9 +26,7 @@
     ]
   },
   "about": [
-    "I'm a mobile engineer and architect at Arbisoft in Lahore. For more than 14 years I've built iOS apps in Swift, SwiftUI and Objective-C, and more recently cross-platform apps in React Native.",
-    "Most of that time went into large client products. I led the edX learning platform's iOS app for over nine years, from the Objective-C era through its modern rewrite, and have since worked on Moonbeam, Jobcase, Alfred and Quill Meetings, an AI meeting-notes app with on-device transcription.",
-    "I care about clean architecture, test-driven development and release pipelines that make shipping boring. I mentor engineers, review code and run technical interviews. Outside client work I build and run my own apps, end to end."
+    "I'm a Mobile Architect at Arbisoft in Lahore. For 14 years I've built iOS apps in Swift, SwiftUI and Objective-C, and more recently cross-platform apps in React Native, for clients such as edX, Jobcase, Alfred and Quill Meetings. Outside client work I build and run my own apps, end to end."
   ],
   "experience": [
     {
@@ -39,10 +37,8 @@
       "end": null,
       "summary": "Software services partner to edX, Jobcase, Audacy, Alfred and other global clients.",
       "points": [
-        "Lead the architecture and development of large-scale iOS and React Native apps, with a focus on performance, maintainability and clean architecture.",
-        "Moved from native iOS specialist to cross-platform lead, building React Native apps (Expo and CLI) from modular, reusable components.",
-        "Built CI/CD pipelines with Fastlane that shortened build and release cycles; champion TDD and Agile delivery with product, analysis and QA.",
-        "Lead mobile engineer: mentor developers, review code and run technical interviews."
+        "Lead mobile engineer on client products, from native iOS to React Native (Expo and CLI); the client work below is the detail.",
+        "Built CI/CD pipelines with Fastlane that shortened build and release cycles; mentor developers, review code and run technical interviews."
       ]
     },
     {
@@ -73,7 +69,7 @@
         "ONNX Runtime",
         "LLMs"
       ],
-      "what": "Building an AI meeting-notes app: audio capture, on-device Whisper transcription and LLM-powered analysis that turns a meeting into structured feedback.",
+      "what": "Built an AI meeting-notes app: audio capture, on-device Whisper transcription and LLM-powered analysis that turns a meeting into structured feedback.",
       "links": [
         {
           "label": "Website",
@@ -199,7 +195,12 @@
           "url": "https://play.google.com/store/apps/details?id=com.deafacademia.aslstudy"
         }
       ],
-      "tint": "#4a47a3"
+      "tint": "#4a47a3",
+      "screens": [
+        "assets/screens/asl-1.jpg",
+        "assets/screens/asl-2.jpg",
+        "assets/screens/asl-3.jpg"
+      ]
     },
     {
       "name": "DMV Ace",
@@ -221,7 +222,12 @@
           "url": "https://play.google.com/store/apps/details?id=com.dmvaceapp.app"
         }
       ],
-      "tint": "#2b6cd4"
+      "tint": "#2b6cd4",
+      "screens": [
+        "assets/screens/dmv-1.jpg",
+        "assets/screens/dmv-2.jpg",
+        "assets/screens/dmv-3.jpg"
+      ]
     },
     {
       "name": "Add One Thing",
@@ -239,7 +245,12 @@
           "url": "https://play.google.com/store/apps/details?id=com.satorisoft.addonething"
         }
       ],
-      "tint": "#8a3460"
+      "tint": "#8a3460",
+      "screens": [
+        "assets/screens/aot-1.jpg",
+        "assets/screens/aot-2.jpg",
+        "assets/screens/aot-3.jpg"
+      ]
     }
   ],
   "openSource": [
@@ -363,16 +374,16 @@
       "label": "years building mobile apps"
     },
     {
+      "value": "10+",
+      "label": "production apps shipped"
+    },
+    {
       "value": "9+",
       "label": "years leading the edX iOS app"
     },
     {
-      "value": "3",
-      "label": "apps of my own, live on iOS and Android"
-    },
-    {
-      "value": "964",
-      "label": "of 1000 on the Claude Certified Architect exam"
+      "value": "10M+",
+      "label": "downloads of the Tap Fish games I worked on"
     }
   ],
   "focus": [
@@ -392,5 +403,13 @@
       "title": "AI in mobile apps",
       "text": "On-device transcription with Whisper and ONNX Runtime, LLM features in production apps, and AI-assisted code review."
     }
-  ]
+  ],
+  "openSourceFeature": {
+    "title": "Sign language on TV, as its own layer",
+    "text": "An open format for closed signing, where the sign-language interpreter is a separate video track the viewer can move, resize or hide, and a Fire TV player built on it. It sits alongside ASL Study as my work for deaf and hard-of-hearing people.",
+    "repos": [
+      "signed-track-manifest",
+      "closed-signing-firetv"
+    ]
+  }
 }

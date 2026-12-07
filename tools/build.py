@@ -10,6 +10,8 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+               "October", "November", "December"]
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
@@ -22,6 +24,11 @@ def month(value):
         return "Present"
     year, mon = value.split("-")
     return f"{MONTHS[int(mon) - 1]} {year}"
+
+
+def human_date(value):
+    y, m, d = value.split("-")
+    return f"{int(d)} {MONTHS_LONG[int(m) - 1]} {y}"
 
 
 def span(start, end):
@@ -60,74 +67,97 @@ def tint(x):
     return f' style="--tint:{e(x["tint"])}"' if x.get("tint") else ""
 
 
+def jpeg_size(path):
+    """(width, height) of a baseline or progressive JPEG, without Pillow."""
+    data = (ROOT / path).read_bytes()
+    i = 2
+    while i < len(data):
+        marker, length = data[i + 1], int.from_bytes(data[i + 2:i + 4], "big")
+        if marker in (0xC0, 0xC1, 0xC2):
+            return int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
+        i += 2 + length
+    raise SystemExit(f"{path}: not a JPEG with a size")
+
+
+def client_card(x):
+    dur = years(x["start"], x["end"])
+    when = f'{e(x["platform"])} · {span(x["start"], x["end"])}' + (f' · {e(dur)}' if dur else "")
+    logo = (f'<img class="tile logo" src="{e(x["icon"])}" alt="" width="46" height="46">' if x.get("icon")
+            else f'<span class="tile" aria-hidden="true">{e(x["name"][:1])}</span>')
+    text = (f'<h3>{e(x["name"])}</h3><p class="kind">{e(x["kind"])}</p><p>{e(x["what"])}</p>{chips(x["stack"])}'
+            f'<div class="links">{link_buttons(x["links"], "link")}</div>')
+    if x.get("featured"):
+        hl = "".join(f'<li><strong>{e(h["value"])}</strong><span>{e(h["label"])}</span></li>' for h in x.get("highlights", []))
+        return (f'<article class="card client feature"{tint(x)}><div class="feature-main"><div class="card-top">{logo}'
+                f'<p class="meta"><span class="flag">Featured</span><br>{when}</p></div>{text}</div>'
+                f'<ul class="highlights">{hl}</ul></article>')
+    return f'<article class="card client"{tint(x)}><div class="card-top">{logo}<p class="meta">{when}</p></div>{text}</article>'
+
+
+def repo_card(x, cls="card repo"):
+    site = f'<a class="link" href="{e(x["site"])}" rel="noopener">Live site{ARROW}</a>' if x.get("site") else ""
+    return (f'<article class="{cls}">{GITHUB}<h3><a href="{e(x["url"])}" rel="noopener">{e(x["name"])}</a></h3>'
+            f'<p>{e(x["what"])}</p><p class="lang"><span class="lang-dot" data-lang="{e(x["lang"])}"></span>{e(x["lang"])}{site}</p></article>')
+
+
 def render(c):
     p = c["person"]
-    nav = [("about", "About"), ("focus", "What I do"), ("experience", "Experience"), ("work", "Work"), ("products", "Apps"),
-           ("open-source", "Open source"), ("skills", "Skills")]
+    nav = [("work", "Client work"), ("products", "My apps"), ("about", "About"), ("experience", "Experience"),
+           ("open-source", "Open source"), ("contact", "Contact")]
     out = {}
     out["nav"] = "".join(f'<a href="#{sid}">{e(t)}</a>' for sid, t in nav)
     has_photo = (ROOT / p["photo"]).is_file()
     photo = (f'<img src="{e(p["photo"])}" alt="{e(p["photoAlt"])}" width="320" height="400">' if has_photo
              else '<span class="mono" aria-hidden="true">SB</span>')  # until the real photo is added
-    cert = c["certifications"][0]
     stats = "".join(f'<li><strong>{e(x["value"])}</strong><span>{e(x["label"])}</span></li>' for x in c.get("stats", []))
     out["hero"] = (
-        f'<div class="hero-text"><a class="pill" href="{e(cert["url"])}" rel="noopener"><img src="{e(cert["image"])}" alt="" width="22" height="22">'
-        f'{e(cert["name"])}{ARROW}</a>'
-        f'<p class="eyebrow">{e(p["role"])}</p>'
+        f'<div class="hero-text"><p class="eyebrow">{e(p["role"])}</p>'
         f'<h1>{e(p["name"])}</h1><p class="pitch">{e(p["pitch"])}</p>'
         f'<p class="where"><span class="dot" aria-hidden="true"></span>{e(p["location"])} · {e(p["focus"])}</p>'
         f'<div class="actions">{link_buttons(p["links"])}</div></div>'
         f'<div class="portrait">{photo}</div>'
         f'<ul class="stats">{stats}</ul>')
-    out["about"] = section("about", "01", "About", "".join(f"<p>{e(x)}</p>" for x in c["about"]))
-    focus = "".join(f'<li><span class="f-num">{i:02d}</span><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p></li>'
-                    for i, x in enumerate(c.get("focus", []), 1))
-    out["about"] += section("focus", "02", "What I do", f'<ul class="focus">{focus}</ul>' if focus else "")
+
+    feature = "".join(client_card(x) for x in c["clients"] if x.get("featured"))
+    cards = "".join(client_card(x) for x in c["clients"] if not x.get("featured"))
+    body = feature + f'<div class="grid two">{cards}</div>' + (f'<p class="earlier">{e(c["earlier"])}</p>' if c.get("earlier") else "")
+    out["work"] = section("work", "01", "Client work", body, "Products I built and led at Arbisoft, for clients in the US and UK.", wide=True)
+
+    apps = ""
+    for x in c["products"]:
+        icon = f'<img class="icon" src="{e(x["icon"])}" alt="" width="72" height="72">' if x["icon"] else f'<span class="icon tile" aria-hidden="true">{e(x["name"][:1])}</span>'
+        badge = f'<p class="badge">★ {e(x["badge"])}</p>' if x["badge"] else ""
+        shots = ""
+        for i, src in enumerate(x.get("screens", []), 1):
+            w, h = jpeg_size(src)
+            shots += f'<img src="{e(src)}" alt="{e(x["name"])} on the App Store, screen {i}" width="{w}" height="{h}" loading="lazy">'
+        apps += (f'<article class="app"{tint(x)}><div class="app-text">{icon}<h3>{e(x["name"])}</h3><p class="kind">{e(x["kind"])}</p>{badge}'
+                 f'<p>{e(x["what"])}</p><div class="links">{link_buttons(x["links"], "link")}</div></div>'
+                 + (f'<div class="screens">{shots}</div>' if shots else "") + "</article>")
+    out["products"] = section("products", "02", "My apps", f'<div class="apps">{apps}</div>',
+                              "Designed, built, shipped and run by me, end to end.", wide=True)
+
+    focus = "".join(f'<li><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p></li>' for x in c.get("focus", []))
+    out["about"] = section("about", "03", "About", "".join(f'<p class="intro">{e(x)}</p>' for x in c["about"])
+                           + (f'<ul class="focus">{focus}</ul>' if focus else ""))
 
     exp = ""
     for x in c["experience"]:
         exp += (f'<li class="job"><p class="when">{span(x["start"], x["end"])}</p>'
                 f'<h3>{e(x["role"])}</h3><p class="org">{e(x["org"])}</p>'
                 f'<p class="muted">{e(x["summary"])}</p><ul>' + "".join(f"<li>{e(pt)}</li>" for pt in x["points"]) + "</ul></li>")
-    out["experience"] = section("experience", "03", "Experience", f'<ol class="timeline">{exp}</ol>')
+    out["experience"] = section("experience", "04", "Experience", f'<ol class="timeline">{exp}</ol>')
 
-    feature, cards = "", ""
-    for x in c["clients"]:
-        dur = years(x["start"], x["end"])
-        when = f'{e(x["platform"])} · {span(x["start"], x["end"])}' + (f' · {e(dur)}' if dur else "")
-        logo = (f'<img class="tile logo" src="{e(x["icon"])}" alt="" width="46" height="46">' if x.get("icon")
-                else f'<span class="tile" aria-hidden="true">{e(x["name"][:1])}</span>')
-        if x.get("featured"):
-            hl = "".join(f'<li><strong>{e(h["value"])}</strong><span>{e(h["label"])}</span></li>' for h in x.get("highlights", []))
-            feature += (f'<article class="card client feature"{tint(x)}><div class="feature-main"><div class="card-top">{logo}'
-                        f'<p class="meta"><span class="flag">Featured</span><br>{when}</p></div>'
-                        f'<h3>{e(x["name"])}</h3><p class="kind">{e(x["kind"])}</p><p>{e(x["what"])}</p>{chips(x["stack"])}'
-                        f'<div class="links">{link_buttons(x["links"], "link")}</div></div><ul class="highlights">{hl}</ul></article>')
-            continue
-        cards += (f'<article class="card client"{tint(x)}><div class="card-top">{logo}<p class="meta">{e(x["platform"])}<br>{span(x["start"], x["end"])}'
-                  + (f' · {e(dur)}' if dur else "") + "</p></div>"
-                  f'<h3>{e(x["name"])}</h3><p class="kind">{e(x["kind"])}</p><p>{e(x["what"])}</p>'
-                  f'{chips(x["stack"])}<div class="links">{link_buttons(x["links"], "link")}</div></article>')
-    body = feature + f'<div class="grid two">{cards}</div>' + (f'<p class="earlier">{e(c["earlier"])}</p>' if c.get("earlier") else "")
-    out["work"] = section("work", "04", "Client work", body, "Products I built and led at Arbisoft, for clients in the US and UK.", wide=True)
-
-    cards = ""
-    for x in c["products"]:
-        icon = f'<img class="icon" src="{e(x["icon"])}" alt="" width="72" height="72">' if x["icon"] else f'<span class="icon tile" aria-hidden="true">{e(x["name"][:1])}</span>'
-        badge = f'<p class="badge">★ {e(x["badge"])}</p>' if x["badge"] else ""
-        cards += (f'<article class="card product"{tint(x)}>{icon}<h3>{e(x["name"])}</h3><p class="kind">{e(x["kind"])}</p>{badge}'
-                  f'<p>{e(x["what"])}</p><div class="links">{link_buttons(x["links"], "link")}</div></article>')
-    out["products"] = section("products", "05", "My apps", f'<div class="grid products">{cards}</div>',
-                              "Designed, built, shipped and run by me, end to end.", wide=True)
-
-    rows = ""
-    for x in c["openSource"]:
-        site = f'<a class="link" href="{e(x["site"])}" rel="noopener">Live site{ARROW}</a>' if x.get("site") else ""
-        rows += (f'<article class="card repo">{GITHUB}<h3><a href="{e(x["url"])}" rel="noopener">{e(x["name"])}</a></h3>'
-                 f'<p>{e(x["what"])}</p><p class="lang"><span class="lang-dot" data-lang="{e(x["lang"])}"></span>{e(x["lang"])}{site}</p></article>')
-    out["open-source"] = section("open-source", "06", "Open source", f'<div class="grid repos">{rows}</div>',
-                                  "Tools and prototypes I've published.", wide=True)
+    grp = c.get("openSourceFeature")
+    in_group = set(grp["repos"]) if grp else set()
+    lead = ""
+    if grp:
+        members = "".join(repo_card(x, "repo mini") for x in c["openSource"] if x["name"] in in_group)
+        lead = (f'<article class="card os-feature"><p class="flag">Accessibility</p><h3>{e(grp["title"])}</h3>'
+                f'<p>{e(grp["text"])}</p><div class="grid two">{members}</div></article>')
+    rest = "".join(repo_card(x) for x in c["openSource"] if x["name"] not in in_group)
+    out["open-source"] = section("open-source", "05", "Open source", lead + f'<div class="grid two repos">{rest}</div>',
+                                 "Tools and prototypes I've published.", wide=True)
 
     certs = ""
     for x in c["certifications"]:
@@ -136,13 +166,14 @@ def render(c):
                   f'<span class="cert-text"><strong>{e(x["name"])}</strong><span class="muted">{e(x["issuer"])} · Issued {month(x["issued"])}'
                   f' · Valid to {month(x["expires"])}</span><span class="verify">Verify on Credly{ARROW}</span></span>'
                   + (f'<span class="score"><b>{e(score.split("/")[0])}</b>/{e(score.split("/")[1])}</span>' if "/" in score else "") + "</a>")
-    out["certifications"] = section("certifications", "07", "Certification", certs)
+    out["certifications"] = section("certifications", "06", "Certification", certs)
 
     sk = "".join(f'<div class="skill"><h3>{e(g["group"])}</h3>{chips(g["items"])}</div>' for g in c["skills"])
     ed = "".join(f'<div class="skill edu"><h3>Education</h3><p><strong>{e(x["school"])}</strong><br>{e(x["degree"])}</p></div>' for x in c["education"])
-    out["skills"] = section("skills", "08", "Skills", f'<div class="skills">{sk}{ed}</div>')
-    out["contact"] = (f'<p class="eyebrow">Get in touch</p><h2 id="contact-h">Building a mobile app that has to last?</h2>'
-                      f'<p>I\'m happy to talk about architecture, React Native or iOS. LinkedIn is the best way to reach me.</p>'
+    out["skills"] = section("skills", "07", "Skills", f'<div class="skills">{sk}{ed}</div>')
+    out["contact"] = (f'<p class="eyebrow">Say hello</p><h2 id="contact-h">Let\'s talk mobile.</h2>'
+                      f'<p>I\'m always happy to compare notes on mobile architecture, React Native, iOS or AI in apps. '
+                      f'LinkedIn is the best way to reach me.</p>'
                       f'<div class="actions">{link_buttons(p["links"])}</div>')
     return out
 
@@ -186,7 +217,8 @@ def outputs():
     s = c["site"]
     page = (page.replace("{{title}}", e(s["title"])).replace("{{description}}", e(s["description"]))
             .replace("{{url}}", e(s["url"])).replace("{{jsonld}}", json_ld(c)).replace("{{year}}", s["updated"][:4])
-            .replace("{{updated}}", e(s["updated"])))
+            .replace("{{updated}}", e(s["updated"]))
+            .replace("{{updated_human}}", human_date(s["updated"])))
     left = re.findall(r"\{\{[^}]+\}\}", page)
     if left:
         raise SystemExit(f"unfilled placeholders: {left}")
